@@ -10,11 +10,11 @@ import static net.minecraft.commands.Commands.literal;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import java.io.IOException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.GameModeCommand;
 
@@ -25,7 +25,7 @@ public class SlumberCommand {
                 .requires(Commands.hasPermission(GameModeCommand.PERMISSION_CHECK))
                 .executes(SlumberCommand::status)
 
-                .then(argument("enabled", BoolArgumentType.bool())
+                .then(argument("enabled", BooleanArgument.bool())
                         .executes(SlumberCommand::set)));
     }
 
@@ -39,7 +39,7 @@ public class SlumberCommand {
 
     private static int set(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        boolean enabledArg = BoolArgumentType.getBool(context, "enabled");
+        boolean enabledArg = BooleanArgument.getBool(context, "enabled");
 
         enabled = enabledArg;
         PROPERTIES.setProperty(TOGGLE_KEY, Boolean.toString(enabledArg));
